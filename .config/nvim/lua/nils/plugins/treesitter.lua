@@ -16,6 +16,7 @@ return {
 				"html",
 				"lua",
 				"markdown",
+				"markdown_inline",
 				"vim",
 				"vimdoc",
 				"templ",

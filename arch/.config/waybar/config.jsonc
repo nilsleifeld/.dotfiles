@@ -17,10 +17,9 @@
     },
 
     "clock": {
-        "format": "{:%H:%M}",
-        "format-alt": "{:%A, %d.%m.%Y  %H:%M}",
-        "tooltip-format": "<tt>{calendar}</tt>",
-        "locale": "de_DE.UTF-8"
+        "format": "󰃭 {:%d.%m.%Y  󰥔 %H:%M}",
+        "format-alt": "󰃭 {:%A, %d. %B %Y  󰥔 %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
     },
 
     "tray": {

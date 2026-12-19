@@ -1,0 +1,42 @@
+# Starship prompt. Terminal colors only (blue, purple …), no fixed values:
+# that way the prompt follows Tokyonight light/dark from kitty/ghostty.
+add_newline = true
+
+format = """
+$directory$git_branch$git_status$python$nodejs$rust$cmd_duration
+$character"""
+
+[directory]
+style = "bold blue"
+truncation_length = 4
+truncate_to_repo = false
+
+[git_branch]
+symbol = " "
+style = "purple"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "yellow"
+
+[cmd_duration]
+min_time = 2000
+style = "bright-black"
+format = "[ $duration]($style)"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+[python]
+style = "yellow"
+format = '[$symbol$version]($style) '
+
+[nodejs]
+style = "green"
+format = '[$symbol$version]($style) '
+
+[rust]
+style = "red"
+format = '[$symbol$version]($style) '

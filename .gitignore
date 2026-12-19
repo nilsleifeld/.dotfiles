@@ -1,9 +1,17 @@
-# Generated files
-.fonts
+# GitHub CLI token
+common/.config/gh/
 
-# Pi runtime data (only extensions are tracked)
-.config/.pi/agent/*
-!.config/.pi/agent/AGENTS.md
-!.config/.pi/agent/extensions/
-!.config/.pi/agent/extensions/**
-!.config/.pi/agent/README.md
+# SSH keys, only the config belongs here
+common/ssh/*
+!common/ssh/config
+id_*
+*.pem
+
+# Set by theme.sh
+common/.config/kitty/theme.conf
+arch/.config/waybar/colors.css
+common/.config/ghostty/theme.conf
+common/.config/tmux/theme.conf
+arch/.config/dunst/dunstrc.d/
+
+

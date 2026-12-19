@@ -1,0 +1,11 @@
+/* Tokyonight Day, darker tones for more contrast */
+@define-color bg      #e1e2e7;
+@define-color fg      #1f366c;
+@define-color fg_dim  #3d4a7a;
+@define-color muted   #5a628b;
+@define-color blue    #145aba;
+@define-color cyan    #006485;
+@define-color magenta #7920ed;
+@define-color green   #4b6431;
+@define-color yellow  #735933;
+@define-color red     #ba093c;

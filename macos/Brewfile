@@ -1,0 +1,25 @@
+# Shell (zsh itself ships with macOS)
+brew "zsh-completions"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+brew "starship"
+
+# Programs
+cask "kitty"
+cask "ghostty"
+cask "brave-browser"
+brew "tmux"
+brew "git"
+brew "gh"
+brew "fzf"
+brew "fd"
+
+# Neovim (Telescope, Lazygit, Mason); unzip and a compiler come with the Xcode Command Line Tools
+brew "neovim"
+brew "tree-sitter-cli"
+brew "ripgrep"
+brew "lazygit"
+brew "node"
+
+# Font
+cask "font-jetbrains-mono-nerd-font"

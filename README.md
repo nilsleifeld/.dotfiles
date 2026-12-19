@@ -1,66 +1,42 @@
 # .dotfiles
 
-My personal dotfiles for a macOS development environment.
+My personal dotfiles for Arch Linux with Hyprland and macOS, Tokyonight
+everywhere, light and dark.
 
-The setup currently includes configurations for:
+The setup includes configurations for:
 
-- [Ghostty](https://ghostty.org/)
+- [Hyprland](https://hypr.land/) with [Waybar](https://github.com/Alexays/Waybar), [dunst](https://dunst-project.org/) and a Spotlight-style launcher (Arch)
+- [kitty](https://sw.kovidgoyal.net/kitty/) and [Ghostty](https://ghostty.org/)
 - [Neovim](https://neovim.io/)
 - [tmux](https://github.com/tmux/tmux)
-- Zsh with [Oh My Zsh](https://ohmyz.sh/) and [Powerlevel10k](https://github.com/romkatv/powerlevel10k)
-- Visual Studio Code
-- [pi](https://github.com/badlogic/pi-mono)
+- Zsh with [Starship](https://starship.rs/)
+- Git with SSH-signed commits and the [GitHub CLI](https://cli.github.com/)
+
+Kept for later, config only:
+[i3](https://i3wm.org/), [i3status](https://i3wm.org/i3status/),
+[Alacritty](https://alacritty.org/) and Visual Studio Code.
 
 ## Installation
 
-> [!WARNING]
-> The scripts are intended for macOS and may replace existing configuration files. Review them before running.
-
-### 1. Install Homebrew
-
-Install [Homebrew](https://brew.sh/) if it is not already available:
-
 ```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-### 2. Clone the repository
-
-```sh
+# Arch:  sudo pacman -S git
+# macOS: xcode-select --install
 git clone https://github.com/nilsleifeld/.dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
+~/.dotfiles/init.sh
 ```
 
-### 3. Install applications and command-line tools
+`init.sh` installs the packages (pacman/paru or Homebrew), links the configs
+and applies the settings. It is safe to run again; `init.sh link` only sets
+the links. Log out and back in once afterwards.
 
-```sh
-sh scripts/mac.sh
-```
+`common/` is used on both systems, `arch/` and `macos/` only on their own.
 
-This installs the tools used by this setup, including Neovim, tmux, Ghostty, lazygit, fzf, ripgrep, yazi, Visual Studio Code and Obsidian.
+## Usage
 
-### 4. Set up Zsh and tmux
-
-```sh
-sh scripts/zsh.sh
-sh scripts/tmux.sh
-```
-
-After starting tmux, press `Prefix + I` to install the tmux plugins.
-
-### 5. Link the dotfiles
-
-```sh
-sh scripts/link.sh
-sh scripts/gitconfig.sh
-```
-
-The scripts create symbolic links from this repository to the corresponding locations in the home directory.
-
-## Font
-
-The terminal and Powerlevel10k work best with a Nerd Font. For example:
-
-```sh
-brew install --cask font-jetbrains-mono-nerd-font
-```
+- **Theme:** Dark, Light or System (light between sunrise and sunset).
+  Arch: Spotlight or Waybar, macOS: `theme.sh dark|light` (no System).
+- **Spotlight (Arch):** Super + Space. Type `?` to list all shortcuts.
+- **tmux:** prefix Ctrl + Space, install plugins once with prefix + I.
+- **SSH:** the key asks for its passphrase on first use after login. A failing
+  commit means the key is locked: run `ssh-add`.
+- **GitHub:** add the public key as a signing key too, for "Verified" commits.

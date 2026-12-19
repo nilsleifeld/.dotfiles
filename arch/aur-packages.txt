@@ -1,0 +1,2 @@
+# Official Brave package, recommended on brave.com/linux
+brave-bin

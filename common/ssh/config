@@ -1,0 +1,4 @@
+Host *
+    # ask for the passphrase on first use, then keep the key until logout
+    AddKeysToAgent yes
+    IdentityFile ~/.ssh/id_ed25519

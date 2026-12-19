@@ -1,0 +1,69 @@
+# Desktop
+hyprland
+hyprlauncher
+waybar
+
+# Building (for AUR packages, see aur-packages.txt)
+base-devel
+
+# Shell (zsh with prompt, suggestions, highlighting)
+zsh
+zsh-completions
+zsh-autosuggestions
+zsh-syntax-highlighting
+starship
+
+# Programs
+kitty
+ghostty
+tmux
+dolphin
+chromium
+git
+github-cli
+fzf
+fd
+
+# Neovim (Telescope, Lazygit, Mason, Treesitter)
+neovim
+tree-sitter-cli
+ripgrep
+lazygit
+nodejs
+npm
+unzip
+gcc
+
+# Font
+ttf-jetbrains-mono-nerd
+
+# Audio
+pipewire
+pipewire-pulse
+wireplumber
+pavucontrol
+playerctl
+
+# Network
+networkmanager
+network-manager-applet
+nm-connection-editor
+
+# Bluetooth
+bluez
+bluez-utils
+blueman
+
+# Screenshots
+grim
+slurp
+wl-clipboard
+libnotify
+dunst
+
+# Wallpaper (recolor per theme, display)
+imagemagick
+swaybg
+
+# Brightness
+brightnessctl

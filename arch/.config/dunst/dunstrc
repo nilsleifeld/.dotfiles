@@ -1,0 +1,8 @@
+# Colors: dunstrc.d/theme.conf, symlink to theme-dark/-light.conf, set by theme.sh
+[global]
+    font = JetBrainsMono Nerd Font 10
+    frame_width = 2
+    corner_radius = 10
+    gap_size = 4
+    offset = (8, 8)
+    separator_color = frame

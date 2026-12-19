@@ -1,0 +1,62 @@
+Super + Q                     Open terminal (Kitty)	exec kitty
+Super + Enter                 Open terminal (Kitty)	exec kitty
+Super + B                     Open browser (Brave)	exec brave
+Super + Shift + B             Open second browser (Chromium)	exec chromium
+Super + E                     Open file manager (Dolphin)	exec dolphin
+Super + R                     App launcher (hyprlauncher)	exec hyprlauncher
+Super + Space                 Spotlight (search apps, keybinds, folders)
+Super + C                     Close window	lua hl.dsp.window.close()
+Super + V                     Toggle floating / tiled	lua hl.dsp.window.float({ action = "toggle" })
+Super + P                     Pseudo-tile window	lua hl.dsp.window.pseudo()
+Super + T                     Toggle split (horizontal / vertical)	lua hl.dsp.layout("togglesplit")
+Super + F                     Maximize window (toggle)	lua hl.dsp.window.fullscreen({ mode = "maximized" })
+Super + Shift + F             Fullscreen window (toggle)	lua hl.dsp.window.fullscreen({ mode = "fullscreen" })
+Super + M                     Maximize window (toggle)	lua hl.dsp.window.fullscreen({ mode = "maximized" })
+Super + Left / H              Focus left	lua hl.dsp.focus({ direction = "left" })
+Super + Down / J              Focus down	lua hl.dsp.focus({ direction = "down" })
+Super + Up / K                Focus up	lua hl.dsp.focus({ direction = "up" })
+Super + Right / L             Focus right	lua hl.dsp.focus({ direction = "right" })
+Super + Shift + Left / H      Move window left	lua hl.dsp.window.move({ direction = "left" })
+Super + Shift + Down / J      Move window down	lua hl.dsp.window.move({ direction = "down" })
+Super + Shift + Up / K        Move window up	lua hl.dsp.window.move({ direction = "up" })
+Super + Shift + Right / L     Move window right	lua hl.dsp.window.move({ direction = "right" })
+Super + Ctrl + Left / H       Resize window: move edge left	lua hl.dsp.window.resize({ x = -40, y = 0, relative = true })
+Super + Ctrl + Down / J       Resize window: move edge down	lua hl.dsp.window.resize({ x = 0, y = 40, relative = true })
+Super + Ctrl + Up / K         Resize window: move edge up	lua hl.dsp.window.resize({ x = 0, y = -40, relative = true })
+Super + Ctrl + Right / L      Resize window: move edge right	lua hl.dsp.window.resize({ x = 40, y = 0, relative = true })
+Super + 1                     Switch to workspace 1	lua hl.dsp.focus({ workspace = 1 })
+Super + 2                     Switch to workspace 2	lua hl.dsp.focus({ workspace = 2 })
+Super + 3                     Switch to workspace 3	lua hl.dsp.focus({ workspace = 3 })
+Super + 4                     Switch to workspace 4	lua hl.dsp.focus({ workspace = 4 })
+Super + 5                     Switch to workspace 5	lua hl.dsp.focus({ workspace = 5 })
+Super + 6                     Switch to workspace 6	lua hl.dsp.focus({ workspace = 6 })
+Super + 7                     Switch to workspace 7	lua hl.dsp.focus({ workspace = 7 })
+Super + 8                     Switch to workspace 8	lua hl.dsp.focus({ workspace = 8 })
+Super + 9                     Switch to workspace 9	lua hl.dsp.focus({ workspace = 9 })
+Super + 0                     Switch to workspace 10	lua hl.dsp.focus({ workspace = 10 })
+Super + Shift + 1             Move window to workspace 1	lua hl.dsp.window.move({ workspace = 1 })
+Super + Shift + 2             Move window to workspace 2	lua hl.dsp.window.move({ workspace = 2 })
+Super + Shift + 3             Move window to workspace 3	lua hl.dsp.window.move({ workspace = 3 })
+Super + Shift + 4             Move window to workspace 4	lua hl.dsp.window.move({ workspace = 4 })
+Super + Shift + 5             Move window to workspace 5	lua hl.dsp.window.move({ workspace = 5 })
+Super + Shift + 6             Move window to workspace 6	lua hl.dsp.window.move({ workspace = 6 })
+Super + Shift + 7             Move window to workspace 7	lua hl.dsp.window.move({ workspace = 7 })
+Super + Shift + 8             Move window to workspace 8	lua hl.dsp.window.move({ workspace = 8 })
+Super + Shift + 9             Move window to workspace 9	lua hl.dsp.window.move({ workspace = 9 })
+Super + Shift + 0             Move window to workspace 10	lua hl.dsp.window.move({ workspace = 10 })
+Super + S                     Toggle scratchpad	lua hl.dsp.workspace.toggle_special("magic")
+Super + Shift + S             Screenshot (select area, copy + save)	exec ~/.config/hypr/scripts/screenshot.sh
+Super + Scroll down           Next workspace	lua hl.dsp.focus({ workspace = "e+1" })
+Super + Scroll up             Previous workspace	lua hl.dsp.focus({ workspace = "e-1" })
+Super + Left mouse            Move window (drag)	
+Super + Right mouse           Resize window (drag)	
+3-finger swipe                Switch workspace (touchpad)	
+Volume up key                 Volume up	exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
+Volume down key               Volume down	exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+Mute key                      Mute / unmute audio	exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+Mic key                       Mute / unmute microphone	exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+Brightness up key             Brightness up	exec brightnessctl -e4 -n2 set 5%+
+Brightness down key           Brightness down	exec brightnessctl -e4 -n2 set 5%-
+Play / pause key              Play / pause media	exec playerctl play-pause
+Next key                      Next track	exec playerctl next
+Previous key                  Previous track	exec playerctl previous

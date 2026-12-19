@@ -1,0 +1,10 @@
+font-family = JetBrainsMono Nerd Font
+
+# symlink to theme-dark/-light.conf, set by theme.sh
+config-file = ?theme.conf
+
+# Paste in tmux and other terminal apps instead of forwarding Cmd+V.
+keybind = super+v=paste_from_clipboard
+
+# macOS only: Option acts as Alt (fzf Alt + C, tmux/nvim)
+macos-option-as-alt = true

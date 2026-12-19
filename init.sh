@@ -27,6 +27,8 @@ link_all() {
     # only the config, ~/.ssh with the keys stays local
     mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
     link "$DOTFILES/common/ssh/config" "$HOME/.ssh/config"
+    # flag for the i-have-adhd plugin: load its rules in every session
+    link "$DOTFILES/common/claude/.i-have-adhd-always" "$HOME/.claude/.i-have-adhd-always"
     local f
     for f in "$DOTFILES/common/vscode"/*.json; do link "$f" "$(vscode_dir)/${f##*/}"; done
     prune_links
@@ -60,6 +62,16 @@ if [[ ! -d "$HOME/.tmux/plugins/tpm" ]]; then
     git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm" || warn "Could not clone TPM"
 else
     echo "   TPM already installed"
+fi
+
+info "Claude Code plugins"
+if command -v claude >/dev/null 2>&1; then
+    if claude plugin list 2>/dev/null | grep -q i-have-adhd; then
+        echo "   i-have-adhd already installed"
+    else
+        { claude plugin marketplace add ayghri/i-have-adhd \
+            && claude plugin install i-have-adhd@i-have-adhd; } || warn "Could not install i-have-adhd"
+    fi
 fi
 
 info "GitHub login"

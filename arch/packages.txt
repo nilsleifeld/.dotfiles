@@ -70,7 +70,8 @@ swaybg
 # Brightness
 brightnessctl
 
-# System (package cache, mirrors, ssh, home folders)
+# System (snapshots, package cache, mirrors, ssh, home folders)
+timeshift
 pacman-contrib
 reflector
 openssh

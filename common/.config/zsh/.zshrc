@@ -61,6 +61,17 @@ fi
 alias grep='grep --color=auto'
 alias vim='nvim'
 
+if command -v timeshift &>/dev/null; then
+    update() {
+        local keep=4 old
+        # snapshot folders are named by date, so ls lists the oldest first
+        for old in $(sudo ls /timeshift/snapshots 2>/dev/null | head -n -$((keep - 1))); do
+            sudo timeshift --delete --snapshot "$old" --scripted
+        done
+        sudo timeshift --create --comments "before update" --scripted && paru
+    }
+fi
+
 # fzf: Ctrl+R history, Ctrl+T files, Alt+C directories
 command -v fzf &>/dev/null && source <(fzf --zsh)
 

@@ -1,10 +1,14 @@
 #!/bin/bash
-# Restore a Timeshift snapshot from the Arch USB stick. Keep a copy on the
-# unencrypted boot partition: sudo cp ~/.dotfiles/arch/restore.sh /boot/
-# Usage on the stick: mount /dev/nvme0n1p1 /mnt && bash /mnt/restore.sh
+# Restore a Timeshift snapshot from the Arch USB stick.
+# init.sh keeps a copy on the unencrypted boot partition, so after booting the stick:
+#   1. lsblk -f        find the disk: boot = small "vfat" partition, system = "crypto_LUKS"
+#   2. mount /dev/nvme0n1p1 /mnt        (the vfat partition from step 1)
+#   3. bash /mnt/restore.sh             or, if lsblk shows other names:
+#      bash /mnt/restore.sh /dev/<crypto_LUKS partition> /dev/<vfat partition>
+# The script unlocks and mounts the system itself, lists the snapshots, restores one and resets the kernel.
 
-luks=/dev/nvme0n1p2
-boot=/dev/nvme0n1p1
+luks=${1:-/dev/nvme0n1p2}
+boot=${2:-/dev/nvme0n1p1}
 root=/run/restore-root
 
 die() { echo "Error: $*" >&2; exit 1; }

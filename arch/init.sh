@@ -51,6 +51,13 @@ os_setup() {
     sudo systemctl enable --now paccache.timer || true
     sudo systemctl enable --now reflector.timer || true
 
+    info "Restore script on /boot"
+    if cmp -s "$DOTFILES/arch/restore.sh" /boot/restore.sh; then
+        echo "   up to date"
+    else
+        sudo cp "$DOTFILES/arch/restore.sh" /boot/restore.sh || warn "Could not copy restore.sh to /boot"
+    fi
+
     info "Home folders"
     xdg-user-dirs-update || true
 

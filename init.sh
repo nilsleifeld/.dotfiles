@@ -66,12 +66,16 @@ fi
 
 info "Claude Code plugins"
 if command -v claude >/dev/null 2>&1; then
-    if claude plugin list 2>/dev/null | grep -q i-have-adhd; then
-        echo "   i-have-adhd already installed"
-    else
-        { claude plugin marketplace add ayghri/i-have-adhd \
-            && claude plugin install i-have-adhd@i-have-adhd; } || warn "Could not install i-have-adhd"
-    fi
+    installed="$(claude plugin list 2>/dev/null || true)"
+    for repo in ayghri/i-have-adhd DietrichGebert/ponytail; do
+        name="${repo#*/}"
+        if grep -q "$name@$name" <<<"$installed"; then
+            echo "   $name already installed"
+        else
+            { claude plugin marketplace add "$repo" \
+                && claude plugin install "$name@$name"; } || warn "Could not install $name"
+        fi
+    done
 fi
 
 info "GitHub login"

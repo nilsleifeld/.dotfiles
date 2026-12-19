@@ -70,8 +70,7 @@ swaybg
 # Brightness
 brightnessctl
 
-# System (swap, package cache, mirrors, ssh, home folders)
-zram-generator
+# System (package cache, mirrors, ssh, home folders)
 pacman-contrib
 reflector
 openssh

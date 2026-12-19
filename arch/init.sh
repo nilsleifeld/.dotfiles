@@ -48,6 +48,20 @@ os_setup() {
     sudo systemctl enable --now NetworkManager.service || true
     sudo systemctl enable --now bluetooth.service || true
     systemctl --user enable --now ssh-agent.socket || true
+    sudo systemctl enable --now paccache.timer || true
+    sudo systemctl enable --now reflector.timer || true
+
+    info "Swap (zram)"
+    if [[ ! -f /etc/systemd/zram-generator.conf ]]; then
+        printf '[zram0]\n' | sudo tee /etc/systemd/zram-generator.conf >/dev/null
+        sudo systemctl daemon-reload
+        sudo systemctl start systemd-zram-setup@zram0.service || true
+    else
+        echo "   already configured"
+    fi
+
+    info "Home folders"
+    xdg-user-dirs-update || true
 
     info "Login shell"
     if [[ "$(getent passwd "$USER" | cut -d: -f7)" != */zsh ]]; then

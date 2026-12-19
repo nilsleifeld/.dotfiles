@@ -34,8 +34,10 @@ npm
 unzip
 gcc
 
-# Font
+# Fonts (Noto covers emoji and scripts JetBrains Mono lacks)
 ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-emoji
 
 # Audio
 pipewire
@@ -67,3 +69,10 @@ swaybg
 
 # Brightness
 brightnessctl
+
+# System (swap, package cache, mirrors, ssh, home folders)
+zram-generator
+pacman-contrib
+reflector
+openssh
+xdg-user-dirs

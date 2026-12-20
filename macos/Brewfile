@@ -21,5 +21,8 @@ brew "ripgrep"
 brew "lazygit"
 brew "node"
 
+# Languages (Node.js is above, for Neovim)
+brew "go"
+
 # Font
 cask "font-jetbrains-mono-nerd-font"

@@ -34,6 +34,9 @@ npm
 unzip
 gcc
 
+# Languages (Node.js is above, for Neovim)
+go
+
 # Fonts (Noto covers emoji and scripts JetBrains Mono lacks)
 ttf-jetbrains-mono-nerd
 noto-fonts

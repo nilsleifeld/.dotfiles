@@ -70,6 +70,7 @@ list_system() {
     entry System "Log out"          "exec command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
     entry System "Reload Hyprland"  "exec hyprctl reload"
     entry System "Restart Waybar"   "exec pkill waybar; sleep 0.3; setsid -f waybar >/dev/null 2>&1"
+    command -v syncthing &>/dev/null && entry System "Syncthing" "exec xdg-open http://127.0.0.1:8384"
     entry System "Update system" "hold if command -v paru &>/dev/null; then paru -Syu; elif command -v yay &>/dev/null; then yay -Syu; else sudo pacman -Syu; fi"
     [[ -x "$HOME/.dotfiles/init.sh" ]] && entry System "Run dotfiles init (install + link)" "hold ~/.dotfiles/init.sh"
 }

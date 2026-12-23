@@ -48,6 +48,7 @@ os_setup() {
     sudo systemctl enable --now NetworkManager.service || true
     sudo systemctl enable --now bluetooth.service || true
     systemctl --user enable --now ssh-agent.socket || true
+    systemctl --user enable --now syncthing.service || true
     sudo systemctl enable --now paccache.timer || true
     sudo systemctl enable --now reflector.timer || true
 

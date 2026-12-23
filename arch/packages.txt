@@ -54,6 +54,9 @@ networkmanager
 network-manager-applet
 nm-connection-editor
 
+# File sync
+syncthing
+
 # Bluetooth
 bluez
 bluez-utils

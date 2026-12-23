@@ -55,8 +55,8 @@ Volume up key                 Volume up	exec wpctl set-volume -l 1 @DEFAULT_AUDI
 Volume down key               Volume down	exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
 Mute key                      Mute / unmute audio	exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 Mic key                       Mute / unmute microphone	exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
-Brightness up key             Brightness up	exec brightnessctl -e4 -n2 set 5%+
-Brightness down key           Brightness down	exec brightnessctl -e4 -n2 set 5%-
+Brightness up key             Brightness up	exec ~/.config/hypr/scripts/brightness.sh up
+Brightness down key           Brightness down / screen off at minimum	exec ~/.config/hypr/scripts/brightness.sh down
 Play / pause key              Play / pause media	exec playerctl play-pause
 Next key                      Next track	exec playerctl next
 Previous key                  Previous track	exec playerctl previous

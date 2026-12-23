@@ -1,3 +1,6 @@
+# private hosts, not in git
+Include config.local
+
 Host *
     # ask for the passphrase on first use, then keep the key until logout
     AddKeysToAgent yes
